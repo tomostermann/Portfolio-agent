@@ -1,11 +1,16 @@
-"""Lecture et écriture de content/projects.json, toujours à travers le schéma."""
+"""Lecture et écriture de content/projects.json (dans le repo du portfolio), toujours à travers le schéma."""
 
 import json
+import os
 from pathlib import Path
 
 from portfolio.schema import Portfolio
 
-CONTENT_PATH = Path(__file__).resolve().parent.parent / "content" / "projects.json"
+# Le fichier vit dans le repo du portfolio : c'est lui que le site affiche.
+# L'agent n'en garde pas de copie, il lit et écrit directement là-bas.
+# PORTFOLIO_DIR permet de pointer ailleurs (tests, autre version du site).
+PORTFOLIO_DIR = Path(os.environ.get("PORTFOLIO_DIR", Path.home() / "PORTFOLIO" / "tom-ostermann")).expanduser()
+CONTENT_PATH = PORTFOLIO_DIR / "content" / "projects.json"
 
 
 def load_projects(path: Path = CONTENT_PATH) -> Portfolio:

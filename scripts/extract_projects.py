@@ -1,13 +1,14 @@
 """Extrait les projets de src/data.js du portfolio vers content/projects.json.
 
-Étape ponctuelle du volet A : aujourd'hui les projets sont écrits en dur dans un
-module JavaScript. On les sort dans un JSON validé, qui deviendra la source que
-l'agent lit et modifie (via le futur serveur MCP Portfolio).
+Étape ponctuelle du volet A, déjà faite : les projets étaient écrits en dur
+dans src/data.js ; ils sont maintenant dans content/projects.json du portfolio,
+que le site lit directement. Ce script reste comme trace de la migration (il ne
+marche plus tel quel, data.js n'exporte plus PROJECTS).
 
 Plutôt que de parser du JavaScript à la main (fragile), on demande à Node
 d'importer le module et de l'afficher en JSON : c'est Node qui lit le JS.
 
-Le repo du portfolio n'est que lu, jamais modifié.
+Il lit data.js et écrit content/projects.json dans le repo du portfolio.
 
 Usage :
     uv run python scripts/extract_projects.py [--portfolio ~/PORTFOLIO/tom-ostermann] [--dry-run]
@@ -24,8 +25,7 @@ from pydantic import ValidationError
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from portfolio import CONTENT_PATH, Portfolio, save_projects  # noqa: E402
 from portfolio.schema import slugify  # noqa: E402
-
-DEFAULT_PORTFOLIO = Path.home() / "PORTFOLIO" / "tom-ostermann"
+from portfolio.store import PORTFOLIO_DIR  # noqa: E402
 
 
 def read_js_projects(data_js: Path) -> list[dict]:
@@ -43,7 +43,7 @@ def read_js_projects(data_js: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--portfolio", type=Path, default=DEFAULT_PORTFOLIO, help="dossier du repo portfolio")
+    parser.add_argument("--portfolio", type=Path, default=PORTFOLIO_DIR, help="dossier du repo portfolio")
     parser.add_argument("--dry-run", action="store_true", help="valide et affiche, sans écrire le fichier")
     args = parser.parse_args()
 
@@ -71,7 +71,7 @@ def main() -> None:
         print("\n--dry-run : fichier non écrit.")
         return
     save_projects(portfolio)
-    print(f"\nÉcrit : {CONTENT_PATH.relative_to(Path.cwd()) if CONTENT_PATH.is_relative_to(Path.cwd()) else CONTENT_PATH}")
+    print(f"\nÉcrit : {CONTENT_PATH}")
 
 
 if __name__ == "__main__":
