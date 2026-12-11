@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Agent GitHub → portfolio et chatbot « Ask Tom » (idée 3)"
 requires-python = ">=3.11,<3.14"
 dependencies = [
+    "mcp>=2.3",
     "pydantic>=2.9",
 ]
 
