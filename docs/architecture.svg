@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
@@ -15,13 +15,13 @@
     </style>
   </defs>
 
-  <rect width="1000" height="600" fill="#ffffff"/>
+  <rect width="1000" height="660" fill="#ffffff"/>
   <text x="500" y="30" class="t" style="font-size:18px">RAG + MCP : architecture du projet</text>
 
   <!-- Cadres des deux repos -->
   <rect x="262" y="58" width="486" height="225" rx="14" fill="#eef5ff" stroke="#9cbbe8" stroke-dasharray="5 4"/>
   <text x="276" y="78" class="g">EPITECH-COPILOT · idée 1</text>
-  <rect x="262" y="392" width="486" height="150" rx="14" fill="#f1fbf2" stroke="#93cf9c" stroke-dasharray="5 4"/>
+  <rect x="262" y="392" width="486" height="250" rx="14" fill="#f1fbf2" stroke="#93cf9c" stroke-dasharray="5 4"/>
   <text x="276" y="412" class="g">PORTFOLIO-AGENT · idée 3</text>
 
   <!-- Colonne 1 : mes fichiers -->
@@ -71,7 +71,7 @@
   <text x="635" y="508" class="s">update_project</text>
 
   <!-- Clients MCP -->
-  <rect class="box" x="800" y="100" width="170" height="425" fill="#fafafa" stroke="#999"/>
+  <rect class="box" x="800" y="100" width="170" height="525" fill="#fafafa" stroke="#999"/>
   <text x="885" y="128" class="t">Clients MCP</text>
   <text x="885" y="150" class="s">parlent JSON-RPC</text>
   <text x="885" y="165" class="s">sur stdio</text>
@@ -98,8 +98,8 @@
   <text x="508" y="140" class="l">rag.search</text>
 
   <path class="arr both" d="M462,197 L462,303"/>
-  <text x="474" y="245" class="l" text-anchor="start">vecteurs,</text>
-  <text x="474" y="259" class="l" text-anchor="start">réponses</text>
+  <text x="482" y="245" class="l" text-anchor="start">vecteurs,</text>
+  <text x="482" y="259" class="l" text-anchor="start">réponses</text>
 
   <path class="arr" d="M798,148 L732,148"/>
   <text x="765" y="140" class="l">outils</text>
@@ -110,9 +110,24 @@
   <path class="arr" d="M538,478 L477,478"/>
 
   <path class="arr" d="M283,478 L217,478"/>
-  <text x="250" y="565" class="l" style="font-weight:600">Tom relit le diff</text>
-  <text x="250" y="580" class="l">et fusionne dans dev</text>
-  <path d="M250,555 L250,482" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="250" y="470" class="l" style="font-weight:600;fill:#c0392b">Tom relit</text>
+  <text x="250" y="498" class="l" style="fill:#c0392b">et fusionne</text>
+
+  <!-- GitHub -->
+  <rect class="box" x="30" y="550" width="185" height="75" fill="#fff6e5" stroke="#e0b25a"/>
+  <text x="122" y="578" class="t">GitHub (Internet)</text>
+  <text x="122" y="598" class="s">mes repos, topics,</text>
+  <text x="122" y="613" class="s">README, langages</text>
+
+  <rect class="box" x="540" y="550" width="190" height="75" fill="#ffffff" stroke="#4fae5c"/>
+  <text x="635" y="575" class="t">MCP github</text>
+  <text x="635" y="595" class="s">list_repos (topic portfolio)</text>
+  <text x="635" y="611" class="s">get_repo · lecture seule</text>
+
+  <path class="arr" d="M538,588 L217,588"/>
+  <text x="378" y="580" class="l">API REST, lecture seule</text>
+  <path class="arr" d="M798,588 L732,588"/>
+  <text x="765" y="580" class="l">outils</text>
 
   <path class="arr dash" d="M813,346 L667,338"/>
   <text x="735" y="330" class="l">LLM de l'agent</text>
