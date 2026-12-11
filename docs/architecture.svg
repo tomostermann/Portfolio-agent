@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .box{stroke-width:1.5;rx:10}
+      .t{font-size:14px;font-weight:600;fill:#1d1d1f;text-anchor:middle}
+      .s{font-size:11.5px;fill:#555;text-anchor:middle}
+      .l{font-size:11px;fill:#333;text-anchor:middle}
+      .g{font-size:13px;font-weight:700;fill:#666;letter-spacing:.5px}
+      .arr{stroke:#444;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .both{marker-start:url(#a)}
+      .dash{stroke-dasharray:6 4}
+    </style>
+  </defs>
+
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="500" y="30" class="t" style="font-size:18px">RAG + MCP : architecture du projet</text>
+
+  <!-- Cadres des deux repos -->
+  <rect x="262" y="58" width="486" height="225" rx="14" fill="#eef5ff" stroke="#9cbbe8" stroke-dasharray="5 4"/>
+  <text x="276" y="78" class="g">EPITECH-COPILOT · idée 1</text>
+  <rect x="262" y="392" width="486" height="150" rx="14" fill="#f1fbf2" stroke="#93cf9c" stroke-dasharray="5 4"/>
+  <text x="276" y="412" class="g">PORTFOLIO-AGENT · idée 3</text>
+
+  <!-- Colonne 1 : mes fichiers -->
+  <rect class="box" x="30" y="105" width="185" height="90" fill="#fff6e5" stroke="#e0b25a"/>
+  <text x="122" y="138" class="t">~/EPITECH</text>
+  <text x="122" y="158" class="s">sujets PDF, notes,</text>
+  <text x="122" y="174" class="s">notebooks, code (~770)</text>
+
+  <rect class="box" x="30" y="425" width="185" height="90" fill="#fff6e5" stroke="#e0b25a"/>
+  <text x="122" y="456" class="t">Portfolio (site)</text>
+  <text x="122" y="476" class="s">content/projects.json</text>
+  <text x="122" y="492" class="s">branche dev, lu par main.js</text>
+
+  <!-- Epitech-copilot -->
+  <rect class="box" x="285" y="100" width="190" height="95" fill="#ffffff" stroke="#5b8fd9"/>
+  <text x="380" y="128" class="t">paquet rag/</text>
+  <text x="380" y="148" class="s">charger · découper</text>
+  <text x="380" y="164" class="s">vectoriser · chercher</text>
+  <text x="380" y="180" class="s">répondre avec citations</text>
+
+  <rect class="box" x="285" y="220" width="150" height="50" fill="#ffffff" stroke="#5b8fd9"/>
+  <text x="360" y="241" class="t">ChromaDB</text>
+  <text x="360" y="258" class="s">vecteurs + texte</text>
+
+  <rect class="box" x="540" y="110" width="190" height="75" fill="#ffffff" stroke="#5b8fd9"/>
+  <text x="635" y="135" class="t">MCP epitech-docs</text>
+  <text x="635" y="155" class="s">list_epitech_projects</text>
+  <text x="635" y="171" class="s">search_epitech_docs</text>
+
+  <!-- Ollama -->
+  <rect class="box" x="405" y="305" width="260" height="62" fill="#f4efff" stroke="#9b85d6"/>
+  <text x="535" y="328" class="t">Ollama (local, gratuit)</text>
+  <text x="535" y="347" class="s">bge-m3 : texte → vecteur</text>
+  <text x="535" y="361" class="s">qwen2.5:7b : rédige, appelle des outils</text>
+
+  <!-- Portfolio-agent -->
+  <rect class="box" x="285" y="430" width="190" height="95" fill="#ffffff" stroke="#4fae5c"/>
+  <text x="380" y="456" class="t">proposition</text>
+  <text x="380" y="476" class="s">schéma Pydantic validé</text>
+  <text x="380" y="492" class="s">commit sur la branche</text>
+  <text x="380" y="508" class="s">agent/&lt;slug&gt; (worktree)</text>
+
+  <rect class="box" x="540" y="430" width="190" height="95" fill="#ffffff" stroke="#4fae5c"/>
+  <text x="635" y="456" class="t">MCP portfolio</text>
+  <text x="635" y="476" class="s">list_projects · get_project</text>
+  <text x="635" y="492" class="s">add_project</text>
+  <text x="635" y="508" class="s">update_project</text>
+
+  <!-- Clients MCP -->
+  <rect class="box" x="800" y="100" width="170" height="425" fill="#fafafa" stroke="#999"/>
+  <text x="885" y="128" class="t">Clients MCP</text>
+  <text x="885" y="150" class="s">parlent JSON-RPC</text>
+  <text x="885" y="165" class="s">sur stdio</text>
+  <rect x="815" y="190" width="140" height="34" rx="7" fill="#fff" stroke="#bbb"/>
+  <text x="885" y="212" class="l">Claude desktop</text>
+  <rect x="815" y="234" width="140" height="34" rx="7" fill="#fff" stroke="#bbb"/>
+  <text x="885" y="256" class="l">MCP Inspector</text>
+  <rect x="815" y="278" width="140" height="34" rx="7" fill="#fff" stroke="#bbb"/>
+  <text x="885" y="300" class="l">scripts de test</text>
+  <rect x="815" y="322" width="140" height="48" rx="7" fill="#fff" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text x="885" y="342" class="l">agent admin</text>
+  <text x="885" y="358" class="s">(à venir)</text>
+  <rect x="815" y="380" width="140" height="48" rx="7" fill="#fff" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text x="885" y="400" class="l">chatbot Ask Tom</text>
+  <text x="885" y="416" class="s">(lecture seule, à venir)</text>
+
+  <!-- Flèches -->
+  <path class="arr" d="M215,150 L283,150"/>
+  <text x="249" y="142" class="l">lecture</text>
+
+  <path class="arr both" d="M360,197 L360,218"/>
+
+  <path class="arr" d="M540,148 L477,148"/>
+  <text x="508" y="140" class="l">rag.search</text>
+
+  <path class="arr both" d="M462,197 L462,303"/>
+  <text x="474" y="245" class="l" text-anchor="start">vecteurs,</text>
+  <text x="474" y="259" class="l" text-anchor="start">réponses</text>
+
+  <path class="arr" d="M798,148 L732,148"/>
+  <text x="765" y="140" class="l">outils</text>
+
+  <path class="arr" d="M798,478 L732,478"/>
+  <text x="765" y="470" class="l">outils</text>
+
+  <path class="arr" d="M538,478 L477,478"/>
+
+  <path class="arr" d="M283,478 L217,478"/>
+  <text x="250" y="565" class="l" style="font-weight:600">Tom relit le diff</text>
+  <text x="250" y="580" class="l">et fusionne dans dev</text>
+  <path d="M250,555 L250,482" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <path class="arr dash" d="M813,346 L667,338"/>
+  <text x="735" y="330" class="l">LLM de l'agent</text>
+</svg>
