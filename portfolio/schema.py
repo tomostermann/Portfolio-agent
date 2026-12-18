@@ -46,6 +46,18 @@ class ProjectDetails(Strict):
     )
 
 
+class ProjectTranslation(Strict):
+    """Les textes d'une fiche dans une autre langue (aujourd'hui : l'anglais).
+
+    Seuls les textes changent : slug, titre, date, lien, tags restent ceux de la fiche.
+    """
+
+    desc: Text
+    pitch: Text | None = None
+    metrics: list[Metric] = Field(default_factory=list)
+    details: ProjectDetails
+
+
 class Project(Strict):
     """Une fiche projet du portfolio."""
 
@@ -63,6 +75,9 @@ class Project(Strict):
     desc: Text = Field(description="Résumé d'une phrase affiché sur la carte du projet.")
     tags: TextList = Field(description="Technos principales ; le site affiche les 3 premières (5 pour le phare).")
     details: ProjectDetails
+    en: ProjectTranslation | None = Field(
+        default=None, description="Version anglaise des textes. Absente : le site anglais affiche le français."
+    )
 
     @field_validator("github")
     @classmethod
@@ -77,6 +92,8 @@ class Project(Strict):
         # un projet phare sans eux casserait l'affichage.
         if self.featured and (not self.pitch or not self.metrics):
             raise ValueError("un projet phare (featured) doit avoir un pitch et au moins une métrique")
+        if self.featured and self.en and (not self.en.pitch or len(self.en.metrics) != len(self.metrics)):
+            raise ValueError("la version anglaise d'un projet phare doit avoir un pitch et autant de métriques")
         return self
 
 
