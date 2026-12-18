@@ -313,6 +313,38 @@ Je relis avec `git diff dev...agent/<slug>`, puis je fusionne (ou je supprime la
 
 Le futur chatbot public « Ask Tom » n'aura, lui, **que** les outils de lecture : même s'il est manipulé, il ne peut rien modifier.
 
+### 5.4 Rédiger une fiche : GitHub + RAG + sortie structurée
+
+`portfolio/writer.py` produit le brouillon d'une fiche pour un repo, sans rien écrire.
+
+```mermaid
+flowchart LR
+    G["GitHub<br/>description, README,<br/>langages"] --> P["Prompt"]
+    R["RAG<br/>4 recherches dans le dossier<br/>EPITECH du même nom"] --> P
+    X["Fiche existante<br/>la plus proche<br/>(exemple de style)"] --> P
+    P --> L["qwen2.5<br/>sortie structurée JSON"]
+    L --> V{"Schéma Pydantic<br/>+ chiffres vérifiés"}
+    V -- "refusée : l'erreur<br/>est renvoyée au modèle" --> L
+    V -- OK --> B["Brouillon de fiche"]
+```
+
+Les idées à retenir :
+
+- **Lien repo ↔ cours par le nom.** Le repo `Dr-CVRIE` correspond au dossier `DR-CVRIE` (on compare sans casse ni tirets). Le RAG est interrogé **quatre fois** sous des angles différents (objectif, technos, résultats, équipe) : une seule question ramènerait cinq passages sur la même intro du sujet.
+- **Sortie structurée.** On donne à Ollama le schéma JSON de la fiche (`format=...`). Le modèle est alors **contraint** de produire un JSON qui suit ce schéma : il ne peut ni répondre en texte libre, ni oublier un champ.
+- **Boucle de correction.** Si Pydantic refuse la fiche, on renvoie au modèle sa réponse **et** le message d'erreur. Il corrige au lieu de tout recommencer. Trois essais au maximum.
+- **Ce que le code sait, le LLM ne le devine pas.** Le slug, le titre (`Dr-CVRIE` → `DR CVRIE`), le lien GitHub, la date et `featured` sont remplis par le code. Le LLM ne rédige que ce qui demande de comprendre le projet.
+- **Un petit modèle recopie son exemple.** Avec la fiche de Job Aggregator comme exemple de style, il rangeait un projet de data science dans des catégories « Frontend / Backend ». On choisit maintenant l'exemple le plus proche du repo (mêmes technos). Il recopiait aussi « projet en binôme » : le contexte de l'exemple est masqué.
+- **Vérifier les chiffres.** Sur Tardis, le modèle a écrit « R² = 0.91, MAE = 12.3 » : des scores plausibles, mais **inventés**. Le code vérifie maintenant que chaque chiffre de la fiche apparaît dans les sources ; sinon la fiche est renvoyée au modèle. C'est la seule hallucination qu'on peut détecter automatiquement, et la plus grave pour un portfolio.
+- **La langue, encore.** Avec un README anglais et sans extraits de cours français, le modèle répondait en anglais. La consigne « en français » est répétée à la toute fin du prompt (même leçon qu'en 3.5).
+- **Repos déjà présents.** Si le repo correspond déjà à une fiche du site (même lien GitHub ou même slug), le brouillon est signalé comme tel : l'agent ne la recréera pas.
+
+Pour l'observer (environ 10 à 30 secondes par fiche) :
+
+```bash
+uv run python scripts/draft_project.py Tardis
+```
+
 ---
 
 ## 6. Où on en est
@@ -324,7 +356,7 @@ Le futur chatbot public « Ask Tom » n'aura, lui, **que** les outils de lecture
 | Contenu du portfolio en JSON + schéma Pydantic | Terminé, le site lit `content/projects.json` |
 | Serveur MCP `portfolio` | Fait, testé sur une copie du portfolio |
 | Serveur MCP `github` (`list_repos`, `get_repo`) | Fait, testé sur mon compte |
-| Rédaction de fiche (GitHub + RAG) | À faire |
+| Rédaction de fiche (GitHub + RAG) | Fait, testé sur Dr-CVRIE, Tardis et Epitech-copilot |
 | Agent admin (boucle qwen2.5 + outils) | À faire |
 | Automatisation (polling GitHub, topic `portfolio`) | À faire |
 | Chatbot « Ask Tom » | À faire |
@@ -371,7 +403,11 @@ uv run python scripts/try_portfolio_server.py
 uv run python scripts/try_github_server.py
 ```
 
-Ce dernier lit mes vrais repos GitHub (lecture seule, environ 6 requêtes). Le script `try_portfolio_server.py`, lui, clone le portfolio dans un dossier temporaire et joue tout le scénario MCP (lecture, fiche refusée, fiche proposée, retouche, diff) sans toucher au vrai site.
+```bash
+uv run python scripts/draft_project.py Dr-CVRIE
+```
+
+`try_github_server.py` lit mes vrais repos GitHub (lecture seule, environ 6 requêtes). `draft_project.py` rédige un brouillon de fiche sans rien écrire (Ollama doit être ouvert). Le script `try_portfolio_server.py`, lui, clone le portfolio dans un dossier temporaire et joue tout le scénario MCP (lecture, fiche refusée, fiche proposée, retouche, diff) sans toucher au vrai site.
 
 Pour explorer un serveur à la souris, **MCP Inspector** ouvre une page web qui liste les outils et permet de les appeler :
 

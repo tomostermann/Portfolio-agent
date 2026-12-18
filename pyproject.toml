@@ -4,9 +4,14 @@ version = "0.1.0"
 description = "Agent GitHub → portfolio et chatbot « Ask Tom » (idée 3)"
 requires-python = ">=3.11,<3.14"
 dependencies = [
+    "epitech-copilot",
     "mcp>=2.3",
+    "ollama>=0.4",
     "pydantic>=2.9",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+epitech-copilot = { git = "https://github.com/tomostermann/Epitech-copilot", rev = "v0.1.0" }
