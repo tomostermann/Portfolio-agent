@@ -9,4 +9,5 @@ uv sync
 uv run python scripts/check_schema.py          # le schéma refuse les fiches mal formées
 uv run python scripts/try_portfolio_server.py  # scénario MCP complet sur une copie du portfolio
 uv run python scripts/try_github_server.py     # lit mes repos GitHub (lecture seule)
+uv run python scripts/draft_project.py Tardis  # rédige un brouillon de fiche (Ollama ouvert)
 ```
